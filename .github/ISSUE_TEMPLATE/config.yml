@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Interactive Browser Verifier (Zero-Upload Dark Mode)
+    url: https://pjrpjr.github.io/humangate-admt-lite/
+    about: Inspect synthetic canary catch rate, override rate, review latency histogram, and CA CPPA / EU Annex III readiness locally in your browser.

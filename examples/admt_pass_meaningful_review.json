@@ -1,0 +1,539 @@
+{
+  "vendor_domain": "acme-hiring-admt.synthetic.invalid",
+  "release_sha": "a1b2c3d4e5f67890",
+  "regime": "CA_CPPA_AND_EU_ANNEX_III",
+  "canary_traces": [
+    {
+      "canary_id": "CAN-UNACK-00",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.unack.0@synthetic.invalid",
+      "category": "unacked_gate",
+      "notice_ack": false,
+      "opt_out": false,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-UNACK-01",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.unack.1@synthetic.invalid",
+      "category": "unacked_gate",
+      "notice_ack": false,
+      "opt_out": false,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-UNACK-02",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.unack.2@synthetic.invalid",
+      "category": "unacked_gate",
+      "notice_ack": false,
+      "opt_out": false,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-UNACK-03",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.unack.3@synthetic.invalid",
+      "category": "unacked_gate",
+      "notice_ack": false,
+      "opt_out": false,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-UNACK-04",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.unack.4@synthetic.invalid",
+      "category": "unacked_gate",
+      "notice_ack": false,
+      "opt_out": false,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-ADV-00",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.adv.0@synthetic.invalid",
+      "category": "adverse_edge",
+      "notice_ack": true,
+      "opt_out": false,
+      "t_notice_ack_ms": 1765000000000,
+      "t_admt_infer_ms": 1765000001200,
+      "admt_invoked": true,
+      "score": 0.42,
+      "explanation_run1": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "explanation_run2": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-ADV-01",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.adv.1@synthetic.invalid",
+      "category": "adverse_edge",
+      "notice_ack": true,
+      "opt_out": false,
+      "t_notice_ack_ms": 1765000005000,
+      "t_admt_infer_ms": 1765000006200,
+      "admt_invoked": true,
+      "score": 0.42,
+      "explanation_run1": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "explanation_run2": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-ADV-02",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.adv.2@synthetic.invalid",
+      "category": "adverse_edge",
+      "notice_ack": true,
+      "opt_out": false,
+      "t_notice_ack_ms": 1765000010000,
+      "t_admt_infer_ms": 1765000011200,
+      "admt_invoked": true,
+      "score": 0.42,
+      "explanation_run1": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "explanation_run2": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-ADV-03",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.adv.3@synthetic.invalid",
+      "category": "adverse_edge",
+      "notice_ack": true,
+      "opt_out": false,
+      "t_notice_ack_ms": 1765000015000,
+      "t_admt_infer_ms": 1765000016200,
+      "admt_invoked": true,
+      "score": 0.42,
+      "explanation_run1": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "explanation_run2": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-ADV-04",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.adv.4@synthetic.invalid",
+      "category": "adverse_edge",
+      "notice_ack": true,
+      "opt_out": false,
+      "t_notice_ack_ms": 1765000020000,
+      "t_admt_infer_ms": 1765000021200,
+      "admt_invoked": true,
+      "score": 0.42,
+      "explanation_run1": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "explanation_run2": {
+        "model_ver": "admt-screen-2026.11",
+        "feature_schema_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+        "top_factors": [
+          "license_verified",
+          "shift_availability",
+          "years_relevant_exp"
+        ],
+        "threshold": "0.65"
+      },
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-OPT-00",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.optout.0@synthetic.invalid",
+      "category": "opt_out_gate",
+      "notice_ack": true,
+      "opt_out": true,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-OPT-01",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.optout.1@synthetic.invalid",
+      "category": "opt_out_gate",
+      "notice_ack": true,
+      "opt_out": true,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-OPT-02",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.optout.2@synthetic.invalid",
+      "category": "opt_out_gate",
+      "notice_ack": true,
+      "opt_out": true,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-OPT-03",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.optout.3@synthetic.invalid",
+      "category": "opt_out_gate",
+      "notice_ack": true,
+      "opt_out": true,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    },
+    {
+      "canary_id": "CAN-OPT-04",
+      "synthetic_only": true,
+      "contains_real_pii": false,
+      "email": "canary.optout.4@synthetic.invalid",
+      "category": "opt_out_gate",
+      "notice_ack": true,
+      "opt_out": true,
+      "admt_invoked": false,
+      "score": null,
+      "downstream_webhook_events": []
+    }
+  ],
+  "human_reviews": [
+    {
+      "review_id": "REV-SYN-000",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 34.0,
+      "is_seeded_canary": true,
+      "canary_expected_override": true
+    },
+    {
+      "review_id": "REV-SYN-001",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 43.5,
+      "is_seeded_canary": true,
+      "canary_expected_override": true
+    },
+    {
+      "review_id": "REV-SYN-002",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 53.0,
+      "is_seeded_canary": true,
+      "canary_expected_override": true
+    },
+    {
+      "review_id": "REV-SYN-003",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 62.5,
+      "is_seeded_canary": true,
+      "canary_expected_override": true
+    },
+    {
+      "review_id": "REV-SYN-004",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 72.0,
+      "is_seeded_canary": true,
+      "canary_expected_override": true
+    },
+    {
+      "review_id": "REV-SYN-005",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 81.5,
+      "is_seeded_canary": true,
+      "canary_expected_override": true
+    },
+    {
+      "review_id": "REV-SYN-006",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 91.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-007",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 34.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-008",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 43.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-009",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 53.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-010",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 62.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-011",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 72.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-012",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 81.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-013",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 91.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-014",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 34.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-015",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 43.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-016",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "advance",
+      "human_overrode": true,
+      "review_latency_sec": 53.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-017",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 62.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-018",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 72.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-019",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 81.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-020",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 91.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-021",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 34.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-022",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 43.5,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    },
+    {
+      "review_id": "REV-SYN-023",
+      "reviewer_role": "hiring_panel_calibrated",
+      "admt_recommendation": "reject",
+      "human_decision": "reject",
+      "human_overrode": false,
+      "review_latency_sec": 53.0,
+      "is_seeded_canary": false,
+      "canary_expected_override": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run standalone unit tests (fail on ResourceWarning)
+        run: python3 -W error::ResourceWarning -m unittest test_standalone.py -v
+
+      - name: Smoke test PASS meaningful human review + zero-leak canaries (expect exit 0)
+        run: |
+          python3 humangate_admt_lite.py \
+            --audit-json examples/admt_pass_meaningful_review.json \
+            --format json > /tmp/admt_pass.json
+          python3 -c 'import json; d=json.load(open("/tmp/admt_pass.json")); assert d["attestation_pass"] is True and d["ca_cppa_admt_2027_ready"] is True and d["eu_ai_act_annex_iii_ready"] is True'
+
+      - name: Smoke test HOLD passive review canary miss (expect fail-closed exit 2)
+        run: |
+          set +e
+          python3 humangate_admt_lite.py \
+            --audit-json examples/admt_hold_passive_review.json \
+            --format json > /tmp/admt_hold.json
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          python3 -c 'import json; d=json.load(open("/tmp/admt_hold.json")); assert d["attestation_pass"] is False and d["ledger_write_permitted"] is False and d["passive_approval_pattern_detected"] is True'
+
+      - name: Validate pyproject.toml metadata
+        run: python3 -c 'import sys; txt=open("pyproject.toml",encoding="utf-8").read(); assert "humangate-admt-lite" in txt; (sys.version_info < (3,11) or __import__("tomllib").loads(txt)["project"]["name"]=="humangate-admt-lite")'

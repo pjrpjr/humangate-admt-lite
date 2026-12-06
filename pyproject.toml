@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humangate-admt-lite"
+version = "0.1.0"
+description = "Kovel-Privileged Synthetic Canary & Meaningful Human Review Verifier for California CPPA ADMT (2027-01-01) and EU AI Act Annex III (zero dependencies)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+authors = [
+  {name = "humangate-admt-lite Contributors"}
+]
+keywords = [
+  "admt",
+  "cppa",
+  "ccpa",
+  "eu-ai-act",
+  "annex-iii",
+  "human-in-the-loop",
+  "hitl",
+  "kovel-privilege",
+  "ai-governance",
+  "canary-testing"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Legal Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/humangate-admt-lite/"
+Repository = "https://github.com/pjrpjr/humangate-admt-lite"
+Issues = "https://github.com/pjrpjr/humangate-admt-lite/issues"
+
+[project.scripts]
+humangate-admt-lite = "humangate_admt_lite:_cli"
+
+[tool.setuptools]
+py-modules = ["humangate_admt_lite"]

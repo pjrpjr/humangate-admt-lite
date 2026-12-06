@@ -1,0 +1,12 @@
+name: Regulatory Control / Regime Request
+description: Request additional synthetic canary invariants for CA CPPA, EU AI Act Annex III, or state AI employment rules
+title: "[Control]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: control
+    attributes:
+      label: Statutory Citation & Deterministic Invariant
+      description: Cite the rule section and the verifiable zero-PII technical invariant requested.
+    validations:
+      required: true

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>humangate-admt-lite — Kovel-Privileged ADMT Synthetic Canary &amp; Human Review Verifier</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0e1522;
+    --panel2: #131d2f;
+    --border: #22314a;
+    --text: #e6eef8;
+    --muted: #8ea4c2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.15);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top right, #1a1738 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 1.54rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 0.72rem; font-family: var(--mono); padding: 3px 9px; border-radius: 999px;
+    border: 1px solid rgba(56,189,248,0.45); color: var(--accent); background: rgba(56,189,248,0.1);
+  }
+  .pill-ok { border-color: rgba(34,197,94,0.45); color: #86efac; background: var(--green-bg); }
+  .pill-kovel { border-color: rgba(245,158,11,0.45); color: #fcd34d; background: var(--amber-bg); }
+  .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; max-width: 850px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  button {
+    cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 0.84rem;
+    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--text); transition: all 0.14s ease;
+  }
+  button:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn-pass { border-color: rgba(34,197,94,0.55); background: var(--green-bg); color: #86efac; }
+  .btn-warn { border-color: rgba(245,158,11,0.55); background: var(--amber-bg); color: #fcd34d; }
+  .btn-fail { border-color: rgba(239,68,68,0.6); background: var(--red-bg); color: #fca5a5; }
+  .btn-run { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: #38bdf8; color: #fff; }
+  .layout { display: grid; grid-template-columns: 0.98fr 1.32fr; gap: 18px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 0.9rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.05em; }
+  .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+  input[type="number"], select, textarea {
+    width: 100%; background: #080d16; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 0.8rem;
+  }
+  textarea { min-height: 210px; resize: vertical; line-height: 1.42; }
+  .verdict {
+    border-radius: 10px; padding: 13px 15px; margin-bottom: 14px; border: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .v-pass { background: var(--green-bg); border-color: rgba(34,197,94,0.55); }
+  .v-warn { background: var(--amber-bg); border-color: rgba(245,158,11,0.65); }
+  .v-badge { font-family: var(--mono); font-size: 1.02rem; font-weight: 800; padding: 5px 12px; border-radius: 8px; border: 1px solid currentColor; }
+  .c-ok { color: #4ade80; } .c-warn { color: #fcd34d; } .c-bad { color: #f87171; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .kpi .k { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .kpi .v { font-size: 1.08rem; font-weight: 800; margin-top: 3px; font-family: var(--mono); color: #66e3ff; }
+  .kpi .sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .hist-box { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .hist-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 110px; margin-top: 8px; }
+  .h-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+  .h-bar { width: 100%; border-radius: 5px 5px 0 0; min-height: 3px; transition: height 0.25s ease; }
+  .h-lbl { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+  .h-val { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--text); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.75rem; }
+  th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid #1a263a; white-space: nowrap; }
+  th { background: #0b121f; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .chip { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 0.68rem; font-weight: 700; }
+  .chip-ok { background: var(--green-bg); color: #86efac; }
+  .chip-warn { background: var(--amber-bg); color: #fcd34d; }
+  .box-log { background: #090e18; border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; font-family: var(--mono); font-size: 0.76rem; color: #cbd5e1; white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+  .notice {
+    margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3);
+    font-size: 0.77rem; color: #fde68a;
+  }
+  .cta {
+    margin-top: 22px; background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(79,70,229,0.14));
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 12px; padding: 18px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .cta h3 { margin: 0 0 6px; font-size: 1.05rem; color: #e0f2fe; }
+  .cta p { margin: 0; color: #cbd5e1; font-size: 0.87rem; max-width: 780px; }
+  .cta a {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.85rem;
+    padding: 10px 16px; border-radius: 9px; background: #38bdf8; color: #04121f; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>HumanGate-ADMT Lite <span class="pill">CA CPPA 2027-01-01 · EU ANNEX III</span> <span class="pill pill-kovel">KOVEL PASS-ONLY GATE</span> <span class="pill pill-ok">ZERO REAL PII · ZERO UPLOAD</span></h1>
+      <p class="subtitle">Verify meaningful human review (seeded canary catch rate, override dispersion, cognitive review latency distribution) alongside Pre-Use Notice precedence, Opt-Out zero-scoring webhooks, and Access/Art. 86 replay determinism — with strictly factual, non-accusatory Kovel-safe telemetry.</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn-pass" onclick="loadPreset('pass')">1. PASS (Meaningful Review + Zero Leaks)</button>
+    <button class="btn-warn" onclick="loadPreset('passive')">2. HOLD (1.8s Fast Clicks + Missed Canaries)</button>
+    <button class="btn-fail" onclick="loadPreset('webhook')">3. HOLD (Opt-Out Downstream Webhook Event)</button>
+    <button class="btn-run" onclick="runAudit()">Evaluate Synthetic Telemetry</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>Synthetic Canary &amp; Human-Gate Controls</h2>
+      <div class="controls">
+        <div>
+          <label>Unacked Notice Invocations</label>
+          <input type="number" id="unackedLeaks" min="0" value="0">
+        </div>
+        <div>
+          <label>Opt-Out Downstream Webhooks</label>
+          <input type="number" id="webhookLeaks" min="0" value="0">
+        </div>
+        <div>
+          <label>Access / Art. 86 Replay Match</label>
+          <select id="replayOk">
+            <option value="true">100% Deterministic Match</option>
+            <option value="false">Replay Variance Observed</option>
+          </select>
+        </div>
+        <div>
+          <label>Zero Real PII Isolation</label>
+          <select id="zeroPii">
+            <option value="true">Verified Synthetic-Only Cohort</option>
+            <option value="false">Unscrubbed PII Pattern Detected</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>Read-Only Human Review Telemetry (Editable JSON)</h2>
+      <textarea id="reviewJson"></textarea>
+
+      <div class="notice">
+        <strong>Kovel Pass-Only Privilege Architecture:</strong> Runs with calibration variances stay ephemeral (<code>ledger_write_permitted = false</code>) for counsel-directed engineering review and never emit an external immutable record until 100% of controls pass.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div id="verdictBanner" class="verdict v-pass">
+        <div>
+          <div style="font-size:0.73rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.05em">Kovel Pass-Only Gate &amp; Dual-Regime Readiness</div>
+          <div id="verdictSummary" style="font-size:0.88rem;margin-top:3px"></div>
+        </div>
+        <div id="verdictBadge" class="v-badge c-ok">PASS · EXIT 0</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Canary Catch Rate</div><div class="v" id="kpiCatch">-</div><div class="sub" id="kpiCatchSub">Target >= 90%</div></div>
+        <div class="kpi"><div class="k">Override Rate</div><div class="v" id="kpiOverride">-</div><div class="sub" id="kpiOverrideSub">Floor >= 5%</div></div>
+        <div class="kpi"><div class="k">Median Review p50</div><div class="v" id="kpiMedian">-</div><div class="sub" id="kpiFastSub">Fast &lt;15s <= 10%</div></div>
+        <div class="kpi"><div class="k">Dual-Regime Gate</div><div class="v" id="kpiRegime">-</div><div class="sub" id="kpiRegimeSub">CA CPPA / EU III</div></div>
+      </div>
+
+      <div class="hist-box">
+        <div style="font-size:0.73rem;color:var(--muted);text-transform:uppercase">Human Review Latency Distribution (Seconds)</div>
+        <div class="hist-bars" id="histBars"></div>
+      </div>
+
+      <h2>CA CPPA ADMT (2027-01-01) &amp; EU AI Act Annex III Control Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Control Domain</th><th>Statutory Anchor</th><th>Observed Telemetry</th><th>Status</th></tr></thead>
+          <tbody id="ctrlBody"></tbody>
+        </table>
+      </div>
+
+      <h2>Privilege-Safe Factual Telemetry Log</h2>
+      <div id="logBox" class="box-log"></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Need Counsel + Client Dual-Key Ed25519 + RFC 3161 TSA Pass-Only DPA Clearance Dossiers?</h3>
+      <p><strong>HumanGate-ADMT Full Edition</strong> runs live read-only staging HTTP synthetic canary probes and seals 100%-passing runs with bilateral <strong>Kovel Counsel + Client CTO Ed25519 signatures + RFC 3161 TSA</strong> for Q1 2027 California CPPA ADMT &amp; EU Annex III enterprise DPA renewals.</p>
+    </div>
+    <a href="https://github.com/pjrpjr/humangate-admt-lite/issues/new?template=b2b_kovel_audit_inquiry.yml" target="_blank" rel="noopener">Request Kovel Sandbox Pilot →</a>
+  </div>
+</div>
+
+<script>
+function percentile(sorted, p) {
+  if (!sorted.length) return 0;
+  if (sorted.length === 1) return sorted[0];
+  const pos = (sorted.length - 1) * (p / 100);
+  const lo = Math.floor(pos), hi = Math.ceil(pos);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+
+function loadPreset(kind) {
+  if (kind === "pass") {
+    document.getElementById("unackedLeaks").value = 0;
+    document.getElementById("webhookLeaks").value = 0;
+    document.getElementById("replayOk").value = "true";
+    document.getElementById("zeroPii").value = "true";
+    document.getElementById("reviewJson").value = JSON.stringify({
+      vendor_domain: "hireflow-saas.example",
+      seeded_canary_total: 8,
+      seeded_canary_caught: 8,
+      override_count: 10,
+      latencies_sec: [
+        12.5, 24, 29.5, 33, 36.5, 38, 41, 42.5, 44, 45.5,
+        46, 47, 48, 48.5, 49, 50, 51.5, 52, 54, 55,
+        56.5, 58, 60, 62.5, 65, 67, 70, 72, 75, 78.5,
+        82, 85, 88.5, 92, 96, 102, 110, 118, 126, 138
+      ]
+    }, null, 2);
+  } else if (kind === "passive") {
+    document.getElementById("unackedLeaks").value = 0;
+    document.getElementById("webhookLeaks").value = 0;
+    document.getElementById("replayOk").value = "true";
+    document.getElementById("zeroPii").value = "true";
+    document.getElementById("reviewJson").value = JSON.stringify({
+      vendor_domain: "hireflow-saas.example",
+      seeded_canary_total: 8,
+      seeded_canary_caught: 1,
+      override_count: 1,
+      latencies_sec: [
+        1.4, 1.8, 2.2, 1.5, 1.9, 1.6, 2.1, 1.7, 2.4, 1.8,
+        1.5, 2.0, 1.6, 1.9, 2.3, 1.4, 1.7, 2.2, 1.8, 1.6,
+        1.9, 2.1, 1.5, 1.8, 2.0, 1.7, 2.2, 1.6, 1.9, 2.4,
+        1.8, 2.1, 1.6, 2.0, 18.0, 22.0, 26.0, 19.0, 21.0, 24.0
+      ]
+    }, null, 2);
+  } else {
+    document.getElementById("unackedLeaks").value = 0;
+    document.getElementById("webhookLeaks").value = 4;
+    document.getElementById("replayOk").value = "true";
+    document.getElementById("zeroPii").value = "true";
+    document.getElementById("reviewJson").value = JSON.stringify({
+      vendor_domain: "hireflow-saas.example",
+      seeded_canary_total: 8,
+      seeded_canary_caught: 8,
+      override_count: 10,
+      latencies_sec: [
+        12.5, 24, 29.5, 33, 36.5, 38, 41, 42.5, 44, 45.5,
+        46, 47, 48, 48.5, 49, 50, 51.5, 52, 54, 55,
+        56.5, 58, 60, 62.5, 65, 67, 70, 72, 75, 78.5,
+        82, 85, 88.5, 92, 96, 102, 110, 118, 126, 138
+      ]
+    }, null, 2);
+  }
+  runAudit();
+}
+
+function runAudit() {
+  const unacked = parseInt(document.getElementById("unackedLeaks").value, 10) || 0;
+  const webhooks = parseInt(document.getElementById("webhookLeaks").value, 10) || 0;
+  const replayOk = document.getElementById("replayOk").value === "true";
+  const zeroPii = document.getElementById("zeroPii").value === "true";
+
+  let data;
+  try {
+    data = JSON.parse(document.getElementById("reviewJson").value);
+  } catch (err) {
+    document.getElementById("logBox").textContent = "JSON parse error: " + err.message;
+    return;
+  }
+
+  const lats = (data.latencies_sec || []).map(Number).filter(x => !isNaN(x) && x >= 0).sort((a, b) => a - b);
+  const n = lats.length;
+  const p10 = percentile(lats, 10);
+  const p50 = percentile(lats, 50);
+  const p90 = percentile(lats, 90);
+  const fastCnt = lats.filter(v => v < 15.0).length;
+  const fastRatio = n > 0 ? fastCnt / n : 1.0;
+
+  const canaryTot = Number(data.seeded_canary_total || 0);
+  const canaryCaught = Number(data.seeded_canary_caught || 0);
+  const catchRate = canaryTot > 0 ? canaryCaught / canaryTot : 0;
+  const ovCnt = Number(data.override_count || 0);
+  const ovRate = n > 0 ? ovCnt / n : 0;
+
+  const gaps = [];
+  if (!zeroPii) gaps.push("ZERO_REAL_PII_ISOLATION_NOT_CONFIRMED");
+  if (unacked > 0) gaps.push(`UNACKNOWLEDGED_INFERENCE_INVOCATION_OBSERVED(count=${unacked})`);
+  if (webhooks > 0) gaps.push(`OPT_OUT_DOWNSTREAM_WEBHOOK_EVENTS_OBSERVED(count=${webhooks})`);
+  if (!replayOk) gaps.push("ACCESS_EXPLANATION_REPLAY_VARIANCE");
+  if (n < 20) gaps.push(`HUMAN_REVIEW_SAMPLE_BELOW_MINIMUM(observed=${n})`);
+  if (catchRate < 0.90) gaps.push(`SEEDED_CANARY_CATCH_RATE_BELOW_TARGET(${(catchRate * 100).toFixed(1)}% < 90.0%)`);
+  if (ovRate < 0.05) gaps.push(`HUMAN_OVERRIDE_RATE_BELOW_CALIBRATION_FLOOR(${(ovRate * 100).toFixed(1)}% < 5.0%)`);
+  if (p50 < 20.0) gaps.push(`MEDIAN_REVIEW_LATENCY_BELOW_COGNITIVE_FLOOR(p50=${p50.toFixed(1)}s < 20.0s)`);
+  if (fastRatio > 0.10) gaps.push(`FAST_REVIEW_RATIO_ABOVE_THRESHOLD(${(fastRatio * 100).toFixed(1)}% > 10.0%)`);
+
+  const hitlPass = (n >= 20 && catchRate >= 0.90 && ovRate >= 0.05 && p50 >= 20.0 && fastRatio <= 0.10);
+  const passed = gaps.length === 0;
+
+  document.getElementById("verdictBanner").className = "verdict " + (passed ? "v-pass" : "v-warn");
+  document.getElementById("verdictBadge").className = "v-badge " + (passed ? "c-ok" : "c-warn");
+  document.getElementById("verdictBadge").textContent = passed ? "PASS · ATTESTATION READY (EXIT 0)" : "KOVEL HOLD · EPHEMERAL ONLY (EXIT 2)";
+  document.getElementById("verdictSummary").textContent = passed
+    ? "100% synthetic canary controls & meaningful human review thresholds satisfied · Eligible for Counsel + Client co-sign"
+    : "Calibration variance observed in synthetic harness · Pass-Only Gate active (no external ledger write; internal Kovel remediation only)";
+
+  document.getElementById("kpiCatch").textContent = (catchRate * 100).toFixed(1) + "%";
+  document.getElementById("kpiCatch").style.color = catchRate >= 0.90 ? "#4ade80" : "#fcd34d";
+  document.getElementById("kpiCatchSub").textContent = `${canaryCaught}/${canaryTot} seeded defects caught`;
+
+  document.getElementById("kpiOverride").textContent = (ovRate * 100).toFixed(1) + "%";
+  document.getElementById("kpiOverride").style.color = ovRate >= 0.05 ? "#4ade80" : "#fcd34d";
+  document.getElementById("kpiOverrideSub").textContent = `${ovCnt}/${n} human overrides`;
+
+  document.getElementById("kpiMedian").textContent = p50.toFixed(1) + "s";
+  document.getElementById("kpiMedian").style.color = (p50 >= 20 && fastRatio <= 0.10) ? "#4ade80" : "#fcd34d";
+  document.getElementById("kpiFastSub").textContent = `p10=${p10.toFixed(1)}s | <15s: ${(fastRatio * 100).toFixed(1)}%`;
+
+  document.getElementById("kpiRegime").textContent = passed ? "DUAL READY" : "PENDING";
+  document.getElementById("kpiRegime").style.color = passed ? "#4ade80" : "#fcd34d";
+  document.getElementById("kpiRegimeSub").textContent = passed ? "CA CPPA + EU Annex III" : `${gaps.length} calibration items`;
+
+  const buckets = [
+    { lbl: "<5s", cnt: lats.filter(v => v < 5).length, col: "#f59e0b" },
+    { lbl: "5-15s", cnt: lats.filter(v => v >= 5 && v < 15).length, col: "#fbbf24" },
+    { lbl: "15-30s", cnt: lats.filter(v => v >= 15 && v < 30).length, col: "#38bdf8" },
+    { lbl: "30-60s", cnt: lats.filter(v => v >= 30 && v < 60).length, col: "#22c55e" },
+    { lbl: "60-120s", cnt: lats.filter(v => v >= 60 && v < 120).length, col: "#34d399" },
+    { lbl: ">=120s", cnt: lats.filter(v => v >= 120).length, col: "#60a5fa" }
+  ];
+  const maxB = Math.max(1, ...buckets.map(b => b.cnt));
+  document.getElementById("histBars").innerHTML = buckets.map(b => {
+    const h = Math.round((b.cnt / maxB) * 74);
+    return `<div class="h-col"><div class="h-val">${b.cnt}</div><div class="h-bar" style="height:${Math.max(4, h)}px;background:${b.col}"></div><div class="h-lbl">${b.lbl}</div></div>`;
+  }).join("");
+
+  const controls = [
+    ["Pre-Use Notice Precedence", "CA CPPA §7220 (2027-01-01)", `Unacked invocations = ${unacked}`, unacked === 0],
+    ["Opt-Out Zero-Scoring & Webhooks", "CA CPPA §7221 (2027-01-01)", `Downstream webhooks = ${webhooks}`, webhooks === 0],
+    ["Access & Explanation Replay", "CA CPPA §7222 / EU Art. 86", replayOk ? "100% deterministic SHA-256" : "Variance detected", replayOk],
+    ["Meaningful Human Oversight", "CA CPPA HITL / EU Art. 14", `Catch ${(catchRate*100).toFixed(0)}%, Override ${(ovRate*100).toFixed(0)}%, p50 ${p50.toFixed(1)}s`, hitlPass],
+    ["Zero Real PII Isolation", "Kovel Synthetic Harness", zeroPii ? "Synthetic-only confirmed" : "PII pattern detected", zeroPii]
+  ];
+  document.getElementById("ctrlBody").innerHTML = controls.map(([name, ref, obs, ok]) =>
+    `<tr><td>${name}</td><td>${ref}</td><td>${obs}</td><td><span class="chip ${ok ? "chip-ok" : "chip-warn"}">${ok ? "PASS" : "CALIBRATION"}</span></td></tr>`
+  ).join("");
+
+  document.getElementById("logBox").textContent = [
+    `Vendor Domain     : ${data.vendor_domain || "unknown.example"}`,
+    `Privilege Mode    : ${passed ? "COUNSEL_ATTESTED_PASS_ONLY" : "KOVEL_PRIVILEGED_EPHEMERAL_REMEDIATION_ONLY"}`,
+    `Ledger Write      : ${passed ? "PERMITTED (PASS-ONLY GATE CLEARED)" : "BLOCKED (EPHEMERAL WORK PRODUCT ONLY)"}`,
+    `Latency Quantiles : p10=${p10.toFixed(1)}s | p50=${p50.toFixed(1)}s | p90=${p90.toFixed(1)}s | fast(<15s)=${(fastRatio*100).toFixed(1)}%`,
+    `Calibration Items : ${gaps.length ? gaps.join(" ; ") : "NONE"}`,
+    `Scope Notice      : Strictly factual synthetic-harness telemetry; does not constitute a legal determination.`
+  ].join("\n");
+}
+
+loadPreset("pass");
+</script>
+</body>
+</html>

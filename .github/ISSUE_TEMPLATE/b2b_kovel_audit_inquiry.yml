@@ -1,0 +1,47 @@
+name: B2B Enterprise Inquiry — Kovel-Privileged ADMT Readiness & Counsel Attestation
+description: Request Kovel-privileged synthetic canary testing and Counsel + Client bilateral Ed25519 + RFC 3161 TSA DPA clearance dossiers ahead of the 2027-01-01 California CPPA ADMT cliff
+title: "[Enterprise B2B]: "
+labels: ["enterprise-inquiry", "b2b"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### HumanGate-ADMT Full Edition (Kovel-Privileged Canary Verification & Pass-Only Attestation)
+        For **employment / privacy defense law firms** (Kovel umbrella engagements) and **HR-Tech, tenant-screening, consumer credit, or underwriting SaaS vendors** clearing Q1 2027 enterprise DPA renewals under **California CPPA ADMT (2027-01-01)** and **EU AI Act Annex III (2027-12-02)**.
+  - type: dropdown
+    id: buyer_role
+    attributes:
+      label: Organization Type
+      options:
+        - Employment / Privacy Law Firm (Kovel Engagement Partner)
+        - HR-Tech / ATS / Talent Screening SaaS Vendor
+        - Consumer Credit / FinTech / Tenant Screening Underwriter
+        - Enterprise Procurement / DPA Legal Counsel
+        - Tech E&O / EPLI Cyber Insurance Underwriter
+    validations:
+      required: true
+  - type: checkboxes
+    id: regimes
+    attributes:
+      label: Target Regulatory Regimes
+      options:
+        - label: California CPPA CCPA ADMT (2027-01-01 Pre-Use Notice / Opt-Out / Access / HITL)
+        - label: EU AI Act Annex III (2027-12-02 Art. 14 Human Oversight & Art. 86 Explanation)
+        - label: California >$100M Annual Cybersecurity Audit Control Sampling (2027-2028 window)
+  - type: dropdown
+    id: engagement_tier
+    attributes:
+      label: Preferred Engagement Model
+      options:
+        - Single-System Kovel Canary Readiness & Pass-Only Attestation ($6k-$15k)
+        - Quarterly SaaS Vendor DPA Renewal Verification Seat ($15k-$30k/yr)
+        - Sandbox Pilot on 1 Read-Only Synthetic Audit Endpoint
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Target System Scope & DPA Timeline
+      description: Describe your decision domain (hiring, credit, housing, insurance) and target DPA / launch deadline. Do NOT include confidential client facts or real PII here.
+    validations:
+      required: true
